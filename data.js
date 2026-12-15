@@ -16,8 +16,20 @@ const SITE = {
   newsletters: {
     text: "Bülten haberciliği ilgi alanlarım arasında bulunuyor. Bir süredir düzenli olarak kültür bülteni yazıyorum.",
     items: [
-      { name: "Okuma Notları", url: "https://okumanotlari.substack.com/" },
-      { name: "Servis Soğuk", url: "https://servissoguk.substack.com/" }
+      {
+        name: "Kareli Defter",
+        url: "https://okumanotlari.substack.com/",
+        image: "https://substackcdn.com/image/fetch/$s_!bHtQ!,w_400,h_400,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5f6f0b09-5521-43de-958f-6f8e47e5460d_768x1024.jpeg",
+        label: "Haftalık kültür bülteni",
+        description: "Kültür ve sanat gündeminden haftalık notlar."
+      },
+      {
+        name: "Soğuk Servis",
+        url: "https://servissoguk.substack.com/",
+        image: "https://substackcdn.com/image/fetch/$s_!0DxZ!,w_400,h_400,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F98cad8b1-945f-4543-9aef-5b293f573165_256x256.png",
+        label: "Yavaş habercilik",
+        description: "Her Cumartesi Türkiye, her Pazar dünya gündemi."
+      }
     ]
   }
 };
@@ -74,7 +86,7 @@ const ARTICLES = [
     image: "https://static.birgun.net/resim/haber/2026/08/03/istanbul-da-yerel-secim-sonuclari-tablo-yargi-surecleri-ile-terse-dondu-1.jpg",
     date: "2026-08-03",
     publisher: "BirGün",
-    category: "Siyaset",
+    category: "İnfografik",
     description: "31 Mart'ta 13 belediye kazanan AKP'nin, yargı süreçleri sonrasında İstanbul'daki belediye sayısı 19'a yükseldi."
   },
   {
@@ -112,8 +124,14 @@ const ARTICLES = [
     publisher: "İz Gazete",
     category: "Toplum ve Medya",
     description: "Cumhuriyet'in ilk müftüsü Rahmetullah Çelebi Efendi'nin Basmane'deki 200 yıllık evi emlak sitesinde satışa çıktı."
+  },
+  {
+    title: "Yazar Édouard Louis'den Fransa'daki eylemlere destek: “Baskıyla mücadele edebilmenin yolu kalabalık olmak”",
+    url: "https://www.birgun.net/haber/yazar-edouard-louis-den-fransa-daki-eylemlere-destek-baskiyla-mucadele-edebilmenin-yolu-kalabalik-olmak-741067",
+    image: "https://static.birgun.net/resim/haber/2026/10/18/yazar-edouard-louis-den-fransa-daki-eylemlere-destek-baskiyla-mucadele-edebilmenin-yolu-kalabalik-olmak.jpg",
+    date: "2026-10-18",
+    publisher: "BirGün",
+    category: "Kültür",
+    description: "17 Ekim protestolarına katılan yazar, polis şiddeti karşısında tek yolun kalabalık olmak olduğunu söyledi."
   }
-
-  /* Bekleyen haber — bağlantısı/tarihi netleşince buraya eklenecek:
-     "Yazar Édouard Louis, Paris'teki eylemlere katıldı" (BirGün) */
 ];
