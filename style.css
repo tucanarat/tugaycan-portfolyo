@@ -67,14 +67,14 @@ h3 { margin: 0; font-family: var(--serif); }
 
 /* Bültenler */
 .newsletters { margin-top: 3rem; border-top: 1px solid var(--rule); }
-.news-text { max-width: 36rem; margin: 1rem 0 1.5rem; color: var(--muted); }
-.news-list { list-style: none; margin: 0; padding: 0; max-width: 36rem; }
-.news-list li { border-top: 1px solid var(--rule); }
-.news-list li:last-child { border-bottom: 1px solid var(--rule); }
-.news-list a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .9rem 0; text-decoration: none; }
-.news-name { font: 600 1.3rem/1.2 var(--serif); }
-.news-url { font-size: .875rem; color: var(--muted); }
-.news-list a:hover .news-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.news-text { max-width: 36rem; margin: 1rem 0 2rem; color: var(--muted); }
+.news-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+.news-card a { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1.25rem; text-decoration: none; align-items: start; }
+.news-thumb { aspect-ratio: 1 / 1; background: #e7e2d4; overflow: hidden; }
+.news-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.news-thumb .ph { padding: .6rem; font-size: .95rem; }
+.news-card h3 { font-size: 1.4rem; line-height: 1.2; font-weight: 600; }
+.news-card a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 /* Hakkımda */
 .about { margin-top: 3rem; border-top: 1px solid var(--rule); }
@@ -106,5 +106,7 @@ h3 { margin: 0; font-family: var(--serif); }
   .section { padding-top: 3rem; }
   .grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .about-body { grid-template-columns: 1fr; gap: 2rem; }
+  .news-list { grid-template-columns: 1fr; }
+  .news-card a { grid-template-columns: 6rem 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
