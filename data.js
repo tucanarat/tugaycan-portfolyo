@@ -6,8 +6,8 @@ const SITE = {
   name: "Tugay Can",
   role: "Gazeteci | Editör",
   intro: "2017 yılında başladığım gazetecilikte yapay zekâ, kültür ve toplum alanlarına yöneldim. Bir süredir kültür bülteni hazırlıyorum.",
-  email: "ornek@eposta.com",
-  linkedin: "https://www.linkedin.com/in/kullanici-adiniz",
+  email: "tucanarat@gmail.com",
+  linkedin: "https://tr.linkedin.com/in/tugay-can-a54450227",
   about: [
     "Gazeteciliğe İzmir’de başladım. Yerel bir gazete olan İz Gazete’de muhabirlik ve sayfa editörlüğü yaptım. Kısa bir süre Artı TV’de İzmir muhabiri olarak görev yaptıktan sonra gazeteciliği İstanbul’da sürdürme kararı aldım.",
     "2023 yılının Mart ayından bu yana BirGün gazetesinde internet haber editörü olarak görev yapıyorum."
