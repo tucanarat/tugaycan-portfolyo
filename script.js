@@ -4,6 +4,16 @@
   const ALL = "Tümü";
   let active = ALL;
 
+  // Görsel yoksa ya da yüklenmezse gösterilen varsayılan alan
+  const placeholder = (article) => {
+    const box = document.createElement("div");
+    box.className = "ph";
+    const pub = document.createElement("span");
+    pub.textContent = article.publisher || SITE.name;
+    box.appendChild(pub);
+    return box;
+  };
+
   // --- Site bilgileri ---
   document.title = SITE.name + " — Gazeteci ve Editör";
   $("name").textContent = SITE.name;
@@ -16,17 +26,45 @@
   $("news-text").textContent = SITE.newsletters.text;
   SITE.newsletters.items.forEach((n) => {
     const li = document.createElement("li");
+    li.className = "news-card";
     const a = document.createElement("a");
     a.href = n.url;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
-    const t = document.createElement("span");
-    t.className = "news-name";
-    t.textContent = n.name;
-    const u = document.createElement("span");
-    u.className = "news-url";
+
+    const fig = document.createElement("div");
+    fig.className = "news-thumb";
+    if (n.image) {
+      const img = document.createElement("img");
+      img.src = n.image;
+      img.alt = "";
+      img.loading = "lazy";
+      img.referrerPolicy = "no-referrer";
+      img.addEventListener("error", () => { img.replaceWith(placeholder({ publisher: n.name })); });
+      fig.appendChild(img);
+    } else {
+      fig.appendChild(placeholder({ publisher: n.name }));
+    }
+
+    const body = document.createElement("div");
+    const label = document.createElement("p");
+    label.className = "card-cat";
+    label.textContent = n.label || "";
+    const h = document.createElement("h3");
+    h.textContent = n.name;
+    const sr = document.createElement("span");
+    sr.className = "sr";
+    sr.textContent = " (yeni sekmede açılır)";
+    h.appendChild(sr);
+    const p = document.createElement("p");
+    p.className = "card-desc";
+    p.textContent = n.description || "";
+    const u = document.createElement("p");
+    u.className = "card-meta";
     u.textContent = new URL(n.url).hostname;
-    a.append(t, u);
+    body.append(label, h, p, u);
+
+    a.append(fig, body);
     li.appendChild(a);
     $("news-list").appendChild(li);
   });
@@ -45,16 +83,6 @@
   const formatDate = (iso) => {
     const d = new Date(iso + "T00:00:00");
     return isNaN(d) ? "" : d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
-  };
-
-  // Görsel yoksa ya da yüklenmezse gösterilen varsayılan alan
-  const placeholder = (article) => {
-    const box = document.createElement("div");
-    box.className = "ph";
-    const pub = document.createElement("span");
-    pub.textContent = article.publisher || SITE.name;
-    box.appendChild(pub);
-    return box;
   };
 
   // --- Kartlar ---
